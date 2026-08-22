@@ -1,0 +1,20 @@
+{
+  "comparison": {
+    "logistic_regression": {
+      "accuracy": 0.9011111111111111,
+      "macro_f1": 0.9009345498205651,
+      "approximate_parameter_bytes": 96
+    },
+    "decision_tree": {
+      "accuracy": 0.9366666666666666,
+      "macro_f1": 0.93633970029401,
+      "approximate_parameter_bytes": 189
+    },
+    "small_mlp": {
+      "accuracy": 0.9466666666666667,
+      "macro_f1": 0.9466186234277516,
+      "approximate_parameter_bytes": 236
+    }
+  },
+  "selected_model": "small_mlp"
+}

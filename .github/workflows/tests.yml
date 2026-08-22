@@ -1,0 +1,52 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Python (simulation + ml pipeline + pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check simulation ml tests
+
+      - name: Generate dataset
+        run: python -m simulation.generate_dataset --samples-per-class 300 --seed 42 --output data/vibration_dataset.npz
+
+      - name: Train candidate models and select deployment model
+        run: python -m ml.train --dataset data/vibration_dataset.npz
+
+      - name: Evaluate selected model on the test split
+        run: python -m ml.evaluate --dataset data/vibration_dataset.npz
+
+      - name: Quantize and export the firmware model header
+        run: python -m ml.export_tflite --dataset data/vibration_dataset.npz
+
+      - name: Generate result plots
+        run: python -m simulation.visualize --dataset data/vibration_dataset.npz
+
+      - name: Run test suite
+        run: pytest -v
+
+  firmware:
+    name: Firmware (C99, host-side unit tests)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and run firmware unit tests
+        run: |
+          cd firmware/tests
+          make

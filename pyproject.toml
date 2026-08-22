@@ -1,0 +1,29 @@
+[project]
+name = "edge-ai-vibration-anomaly-detector"
+version = "1.0.0"
+description = "Real-Time Edge AI Vibration Anomaly Detection: DSP + TinyML pipeline with an ARM Cortex-M / FreeRTOS firmware architecture"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "matplotlib>=3.9",
+    "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["simulation*", "ml*"]

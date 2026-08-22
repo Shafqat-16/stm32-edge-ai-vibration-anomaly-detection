@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Generated dataset (regenerate with: python -m simulation.generate_dataset)
+data/
+
+# Firmware host-test build output
+firmware/tests/build/
+
+# Editor/OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
